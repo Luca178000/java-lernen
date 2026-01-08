@@ -1,42 +1,38 @@
 import java.util.Scanner;
 
 public class Weihnachtsbaum {
-    public static void main(String[] args) {
+  public static void main(String[] args) {
      
-      Scanner Eingabe = new Scanner(System.in);
-       
-      System.out.print("Höhe eingeben: ");
+    Scanner scanner = new Scanner(System.in);
+    System.out.print("Höhe eingeben: ");
+    int Eingabe = scanner.nextInt();
 
-      int Höhe = Eingabe.nextInt();
        
-      for ( int zeile = 1; zeile <= Höhe; zeile++) {   // Schleife die bis Höhe zählt
+    for ( int zeile = 1; zeile <= Eingabe; zeile++) {   
  
-
-
-       for ( int l = Höhe - zeile; l > 0;l--) {   // Schleife leerzeichen zählt von höhe minus zeile bis 0              
+      for ( int l = Eingabe - zeile; l > 0;l--) {           
         
         System.out.print(" ");
 
-       }
+      }
        
         
-       for (int s = 1 ; s <= zeile * 2 - 1; s++) {     // Schleife die zeiile * 2 - 1 rechnet      
-        
+      for (int s = 1 ; s <= zeile * 2 - 1; s++) {
         System.out.print("*");
 
-       }
+      }
       
-       System.out.println();
+      System.out.println();
 
         
-      }
-
-      for (int stamm = Höhe - 1; stamm > 0; stamm--  ) {  //schleife die stamm erstellt 
-        
-        System.out.print(" ");
-        
-      }
-
-      System.out.println("|");
     }
+
+    for (int stamm = Eingabe - 1; stamm > 0; stamm--  ) { 
+        
+     System.out.print(" ");
+        
+    }
+
+    System.out.println("|");
+  }
 }

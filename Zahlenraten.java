@@ -1,60 +1,69 @@
-import java.util.Scanner;
 import java.util.Random;
+import java.util.Scanner;
+import java.util.random.*;
+
 
 public class Zahlenraten {
     public static void main(String[] args) {
-       boolean gameactive = true;
 
-        while(gameactive == true) {
+        Scanner scanner = new Scanner(System.in);
+        boolean gameactive = true;
+        boolean gewonnen = false;
 
-          
-          Random zufall = new Random();
-          int geheimzahl = zufall.nextInt(100) + 1;
-          int versuche = 0;
-        
-          Scanner Scanner = new Scanner(System.in);
+        while(gameactive) {
 
-          Boolean gewonnen = false; 
-
-            while( gewonnen == false ) {
-
-              versuche++; 
-
-              System.out.print("Bitte raten sie eine Zahl : ");
-
-              int geratenezahl = Scanner.nextInt();
-
-                if ( geratenezahl == geheimzahl) {
-
-                 System.out.println("Richtig geraten " + " du hast " + versuche + " versuche gebraucht");
-                 gewonnen = true;
-
-                } else if ( geratenezahl < geheimzahl) {
-
-                    System.out.println(" zu niedrig ");
-                    
-                } else {
-
-                    System.out.println(" zu Hoch ");
-                   
-                }
-            }
-
-            System.out.println("willst du erneut spielen? ja/nein");
-            String Eingabe = Scanner.next();
-
-            if ( Eingabe.equals( "nein")) {
-
-                System.out.println("Oke tschüss :) ");
-                gameactive = false;
-
-            } else {
-
-                continue;
-
-            }
-
+            int zufallszahl = new Random().nextInt(100);
             
+            int versuche = 0;
+
+            while (gewonnen == false) {
+
+                versuche++;
+
+                System.out.print(" Bitte geben sie eine Zahl ein: " + zufallszahl);
+                int eingabe = scanner.nextInt();
+
+                if (eingabe > zufallszahl) {
+
+                    System.out.println(" zu Hoch! ");
+
+                    
+
+                } else if (eingabe < zufallszahl) {
+
+                    System.out.println(" zu niedrig! ");
+
+                } else if ( eingabe == zufallszahl) {
+
+                    System.out.println(" Super! richtig geraten. ");
+                    gewonnen = true;
+
+
+                    System.out.println(" Willst du erneut spielen? ja/nein");
+
+                    String antwort = scanner.nextLine();
+
+                    if(antwort == "nein") {
+
+                        System.out.println("ciao :)");
+                        gameactive = false;
+                    }
+
+
+                } 
+
+
+
+             
+
+
+
+            }
+
+
         }
+
+
+
     }
 }
