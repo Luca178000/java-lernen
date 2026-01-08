@@ -1,6 +1,6 @@
 import java.util.Random;
 import java.util.Scanner;
-import java.util.random.*;
+
 
 
 public class Zahlenraten {
@@ -13,12 +13,18 @@ public class Zahlenraten {
         while(gameactive) {
 
             boolean gewonnen = false;
-            int zufallszahl = new Random().nextInt(100);
+            int versuche = 0;
+            int zufallszahl = new Random().nextInt(100) + 1;
 
             while (!gewonnen) {
 
                 System.out.println();
-                System.out.print(" Bitte geben sie eine Zahl ein: ");
+                System.out.println("Versuche:" + versuche);
+
+                versuche++;
+
+                System.out.println();
+                System.out.print("Bitte geben sie eine Zahl ein: ");
                 int eingabe = scanner.nextInt();
 
                 if (eingabe > zufallszahl) {
@@ -35,7 +41,7 @@ public class Zahlenraten {
 
                     gewonnen = true;
                     System.out.println();
-                    System.out.println(" Super! richtig geraten. ");
+                    System.out.println(" Super! richtig geraten. Du hast " + versuche + " gebraucht :)");
                     
                 }
             }
@@ -52,7 +58,7 @@ public class Zahlenraten {
              System.out.println("ciao :)");
              gameactive = false;
 
-            } if (antwort.equals("ja")) {
+            } else if (antwort.equals("ja")) {
 
                 System.out.println();
                 System.out.println(" neue Zahl wird generiert..... ");
